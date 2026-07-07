@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: pet_postgres
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"  # Для локальной разработки
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - pet-network
+
+  # Backend (FastAPI)
+  backend:
+    build: ./backend
+    container_name: pet_backend
+    environment:
+      DB_HOST: postgres  # Имя сервиса в docker-compose
+      DB_PORT: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    networks:
+      - pet-network
+
+  # Frontend (Nginx)
+  frontend:
+    build: ./frontend
+    container_name: pet_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - pet-network
+
+networks:
+  pet-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
