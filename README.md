@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green?logo=fastapi)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?logo=postgresql)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)
@@ -58,7 +58,7 @@
 ## 🛠️ Технологический стек
 
 ### Backend
-- **Python 3.11** — основной язык
+- **Python 3.12** — основной язык
 - **FastAPI** — современный async веб-фреймворк
 - **Pydantic** — валидация данных и автогенерация документации
 - **psycopg2** — драйвер PostgreSQL
@@ -133,8 +133,8 @@
 
 ```bash
 # 1. Клонируйте репозиторий
-git clone https://github.com/your-username/dashboard-pet-project.git
-cd dashboard-pet-project
+git clone https://github.com/dead-crayzed/DashBoard_pet_project.git
+cd DashBoard_pet_project
 
 # 2. Создайте файл окружения (опционально, настройки по умолчанию работают)
 cp .env.example .env
@@ -174,7 +174,7 @@ docker-compose down -v
 ## 📁 Структура проекта
 
 ```
-dashboard-pet-project/
+DashBoard_pet_project/
 │
 ├── 📄 docker-compose.yml          # Оркестрация всех сервисов
 ├── 📄 .gitignore                  # Правила для Git
@@ -362,7 +362,7 @@ python parser.py
 - Auto-init: выполнение `init.sql` при первом запуске
 
 #### Backend
-- Образ: `python:3.11-slim`
+- Образ: `python:3.12-slim`
 - Порт: `8000:8000`
 - Зависит от: `postgres`
 - Переменные окружения: `DB_HOST`, `DB_PORT`
@@ -470,10 +470,9 @@ MIT License — используйте freely для обучения и ком�
 
 ## 👤 Автор
 
-**[Ваше Имя]**
-- GitHub: [@your-username](https://github.com/your-username)
-- LinkedIn: [Your Profile](https://linkedin.com/in/your-profile)
-- Email: your.email@example.com
+**crayzed**
+- GitHub: [@dead-crayzed](https://github.com/dead-crayzed)
+- Email: crayzed-real@mail.ru
 
 ---
 
